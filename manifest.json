@@ -1,0 +1,9 @@
+{
+  "name": "Examify AI",
+  "short_name": "Examify",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050816",
+  "theme_color": "#050816",
+  "description":"Local-first student study dashboard"
+}

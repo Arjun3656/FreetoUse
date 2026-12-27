@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Register — Examify AI</title>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <script defer src="../js/main.js"></script>
+</head>
+<body style="min-height:100vh;padding:28px;background:var(--bg)">
+  <div id="particles"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"> Arjun Frein </div>
+    <ul class="menu">
+      <li><a href="../index.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+      <li><a href="exam-details.html"><i class="fa-solid fa-calendar"></i> Exams</a></li>
+      <li><a href="scholarships.html"><i class="fa-solid fa-graduation-cap"></i> Scholarships</a></li>
+      <li><a href="exam-details.html"><i class="fa-solid fa-book"></i> Entrance Exams</a></li>
+      <li><a href="reminders.html"><i class="fa-solid fa-bell"></i> Reminders</a></li>
+      <li><a href="news.html"><i class="fa-solid fa-newspaper"></i> News</a></li>
+      <li><a href="ai-assistant.html"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+    </ul>
+  </aside>
+  <main class="main">
+  <div class="glass-card" style="max-width:860px;margin:24px auto;padding:24px;">
+    <h3>Create your account</h3>
+    <p class="muted">Sign up and personalize your exam interests.</p>
+
+    <div id="signupSteps" style="margin-top:18px;display:grid;gap:12px">
+      <div class="step" data-step="1">
+        <h4>1. Account</h4>
+        <input placeholder="Full name" style="width:100%;padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04)">
+        <input placeholder="Email" style="width:100%;padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);margin-top:8px">
+      </div>
+      <div class="step" data-step="2" style="display:none">
+        <h4>2. Exam interests</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="secondary-btn">JEE</button>
+          <button class="secondary-btn">SAT</button>
+          <button class="secondary-btn">UPSC</button>
+          <button class="secondary-btn">NDA</button>
+        </div>
+      </div>
+      <div class="step" data-step="3" style="display:none">
+        <h4>3. Security</h4>
+        <input placeholder="Password" type="password" style="width:100%;padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04)">
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:12px">
+        <button id="prevBtn" class="secondary-btn">Back</button>
+        <button id="nextBtn" class="primary-btn">Next</button>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <script>
+    (function(){
+      let step=1; const total=3; const prev=document.getElementById('prevBtn'); const next=document.getElementById('nextBtn');
+      function show(){document.querySelectorAll('#signupSteps .step').forEach(el=>el.style.display=el.dataset.step==step?'block':'none'); prev.style.visibility=step===1?'hidden':'visible'; next.textContent=step===total?'Finish':'Next'}
+      prev.addEventListener('click', ()=>{step=Math.max(1,step-1);show()}); next.addEventListener('click', ()=>{if(step<total){step++;show()}else{alert('Signup complete — continue to onboard.')}}); show();
+    })();
+  </script>
+
+</body>
+</html>

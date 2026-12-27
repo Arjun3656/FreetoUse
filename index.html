@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050816">
+  <title>Examify — Student Study Dashboard</title>
+  <link rel="icon" href="css/examify.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="particles" aria-hidden="true"></div>
+  <div class="mobile-topbar"><div class="mobile-logo">Examify</div><button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">Examify</div>
+    <ul class="menu">
+      <li><a href="#dashboard" class="active"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+      <li><a href="#exams"><i class="fa-solid fa-calendar"></i> Exams &amp; Scholarships</a></li>
+      <li><a href="#progress"><i class="fa-solid fa-book-open"></i> Mock tests &amp; files</a></li>
+      <li><a href="#reminders"><i class="fa-solid fa-bell"></i> Reminders</a></li>
+      <li><a href="#focus"><i class="fa-solid fa-stopwatch"></i> Focus timer</a></li>
+      <li><a href="#assistant"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+      <li><a href="#data"><i class="fa-solid fa-database"></i> Backup &amp; data</a></li>
+    </ul>
+    <p class="sidebar-note">Local-first · Saved on this computer</p>
+  </aside>
+  <main class="main" id="dashboard">
+    <header class="app-header">
+      <div><p class="eyebrow">YOUR STUDY SPACE</p><h1>Dashboard</h1></div>
+      <span class="local-badge"><i class="fa-solid fa-hard-drive"></i> Local data</span>
+    </header>
+    <div id="globalStatus" class="status" role="status" aria-live="polite">Loading your saved study data…</div>
+
+    <section class="hero hero-content">
+      <div class="hero-text"><span class="tag">AI-powered student platform</span><h2>Make your next move count.</h2><p>Your exams, study progress, reminders, and files — saved locally on this computer.</p>
+        <div class="hero-buttons"><a class="primary-btn button-link" href="#exams">Add an exam</a><a class="secondary-btn button-link" href="#focus">Start a focus session</a></div>
+      </div>
+    </section>
+    <section class="stats-grid" aria-label="Study overview">
+      <article class="glass-card stat-card"><div><h3 id="statExams">—</h3><p>Upcoming exams</p></div><i class="fa-solid fa-calendar"></i></article>
+      <article class="glass-card stat-card"><div><h3 id="statScholarships">—</h3><p>Open scholarships</p></div><i class="fa-solid fa-graduation-cap"></i></article>
+      <article class="glass-card stat-card"><div><h3 id="statTests">—</h3><p>Mock tests</p></div><i class="fa-solid fa-book-open"></i></article>
+      <article class="glass-card stat-card"><div><h3 id="statStreak">—</h3><p>Study streak · days</p></div><i class="fa-solid fa-fire"></i></article>
+      <article class="glass-card stat-card"><div><h3 id="statQuestions">—</h3><p>Questions attempted</p></div><i class="fa-solid fa-circle-check"></i></article>
+      <article class="glass-card stat-card"><div><h3 id="statFocus">—</h3><p>Focus time · minutes</p></div><i class="fa-solid fa-stopwatch"></i></article>
+    </section>
+    <section class="section" id="overview">
+      <div class="section-header"><div><h2>Upcoming dates</h2><p class="muted">Only dates you have saved are shown.</p></div><a href="#exams">Manage dates →</a></div>
+      <div id="upcomingList" class="data-list"><p class="empty-state">Loading…</p></div>
+    </section>
+    <section class="section">
+      <div class="section-header"><div><h2>Recent study activity</h2><p class="muted">Derived from your completed tests and focus sessions.</p></div></div>
+      <div id="activityList" class="data-list"><p class="empty-state">Loading…</p></div>
+    </section>
+
+    <section class="section" id="exams">
+      <div class="section-header"><div><p class="eyebrow">PLAN AHEAD</p><h2>Exams &amp; scholarships</h2></div></div>
+      <div class="glass-card">
+        <div class="section-header"><h3 id="dateFormHeading">Add a date</h3><div class="inline-actions"><button class="secondary-btn small-btn" id="resetDateForm" type="button">Clear form</button></div></div>
+        <form id="dateForm" class="form-grid">
+          <input type="hidden" name="id">
+          <input type="hidden" name="entered_by" value="manual">
+          <label>Type<select name="kind" required><option value="exam">Exam</option><option value="scholarship">Scholarship</option></select></label>
+          <label>Name<input name="name" maxlength="160" required placeholder="e.g. JEE Main 2027"></label>
+          <label>Date<input name="date" type="date" required></label>
+          <label>Time (optional)<input name="time" type="time"></label>
+          <label>Timezone (optional)<input name="timezone" maxlength="64" placeholder="e.g. Asia/Kolkata"></label>
+          <label>Official source URL<input name="source_url" type="url" maxlength="1000" placeholder="https://..."></label>
+          <label>Last verified date (optional)<input name="verified_at" type="date"></label>
+          <label class="span-all">Notes<textarea name="notes" maxlength="4000" rows="2"></textarea></label>
+          <div class="span-all form-actions"><button class="primary-btn" type="submit">Save date</button><button class="secondary-btn" id="suggestDate" type="button">Suggest with Gemini</button><span id="dateFormStatus" class="form-status" role="status"></span></div>
+        </form>
+        <div id="dateSuggestion" class="suggestion" hidden></div>
+      </div>
+      <div class="subsection"><h3>Saved exams</h3><div id="examList" class="data-list"><p class="empty-state">Loading…</p></div></div>
+      <div class="subsection"><h3>Saved scholarships</h3><div id="scholarshipList" class="data-list"><p class="empty-state">Loading…</p></div></div>
+    </section>
+
+    <section class="section" id="progress">
+      <div class="section-header"><div><p class="eyebrow">MEASURE YOUR PRACTICE</p><h2>Mock tests &amp; study files</h2></div></div>
+      <div class="glass-card">
+        <h3 id="testFormHeading">Log a mock test</h3>
+        <form id="testForm" class="form-grid">
+          <input type="hidden" name="id">
+          <label>Test name<input name="name" required maxlength="160"></label>
+          <label>Date<input name="date" required type="date"></label>
+          <label>Subject or exam<input name="subject" maxlength="120"></label>
+          <label>Total questions<input name="total_questions" type="number" min="1" max="100000" required></label>
+          <label>Attempted<input name="attempted" type="number" min="0" required></label>
+          <label>Correct<input name="correct" type="number" min="0" required></label>
+          <label>Incorrect<input name="incorrect" type="number" min="0" required></label>
+          <label>Skipped<input name="skipped" type="number" min="0" required></label>
+          <label>Score (% correct)<input name="score" type="number" min="0" max="100" step="0.01" placeholder="Optional"><span class="muted">Must match correct ÷ total questions.</span></label>
+          <label>Time spent (minutes)<input name="duration_minutes" type="number" min="0" max="10080" value="0" required></label>
+          <label class="span-all">Notes<textarea name="notes" rows="2" maxlength="4000"></textarea></label>
+          <div class="span-all form-actions"><button class="primary-btn" type="submit">Save test</button><button class="secondary-btn" id="resetTestForm" type="button">Clear form</button><span id="testFormStatus" class="form-status" role="status"></span></div>
+        </form>
+      </div>
+      <div class="subsection"><h3>Attempt history</h3><div id="testList" class="data-list"><p class="empty-state">Loading…</p></div></div>
+      <div class="glass-card upload-card">
+        <h3>Attach a study file or link</h3><p class="muted">PDF, TXT, CSV, DOCX · 20 MB maximum. Add only files or links you are authorized to use.</p>
+        <form id="fileForm" class="form-grid">
+          <label>File<input name="file" type="file" accept=".pdf,.txt,.csv,.docx"></label>
+          <label>Or external URL<input name="url" type="url" maxlength="2000" placeholder="https://..."></label>
+          <label>Related mock test<select name="mock_test_id"><option value="">None</option></select></label>
+          <div class="form-actions"><button class="primary-btn" type="submit">Save attachment</button><span id="fileFormStatus" class="form-status" role="status"></span></div>
+        </form>
+        <div id="fileList" class="data-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="reminders">
+      <div class="section-header"><div><p class="eyebrow">STAY ON TRACK</p><h2>Reminders</h2></div></div>
+      <div class="glass-card"><h3 id="reminderFormHeading">Create reminder</h3>
+        <form id="reminderForm" class="form-grid">
+          <input type="hidden" name="id">
+          <label>Title<input name="title" maxlength="200" required></label>
+          <label>Due date &amp; time<input name="due_at" type="datetime-local" required></label>
+          <label>Related exam (optional)<select name="related_exam_id"><option value="">None</option></select></label>
+          <div class="form-actions"><button class="primary-btn" type="submit">Save reminder</button><button class="secondary-btn" id="resetReminderForm" type="button">Clear form</button><span id="reminderFormStatus" class="form-status" role="status"></span></div>
+        </form>
+      </div>
+      <div id="reminderList" class="data-list subsection"><p class="empty-state">Loading…</p></div>
+      <div class="notification-controls"><button class="secondary-btn" id="enableNotifications" type="button">Enable browser notifications</button><span id="notificationStatus" class="form-status" role="status">Not enabled. Browser notifications may not run when this app is closed.</span></div>
+      <p class="muted small-note">Notifications are best-effort while this page is open; they may not run when the browser or app is closed.</p>
+    </section>
+
+    <section class="section" id="focus">
+      <div class="section-header"><div><p class="eyebrow">MAKE SPACE TO FOCUS</p><h2>Focus timer</h2></div></div>
+      <div class="glass-card timer-card">
+        <div class="timer-display" id="timerDisplay" aria-live="polite">25:00</div>
+        <div class="form-grid timer-settings">
+          <label>Session length (minutes)<input id="focusMinutes" type="number" min="1" max="180" value="25"></label>
+          <label>Subject (optional)<input id="focusSubject" maxlength="120"></label>
+          <label class="span-all">Notes (optional)<input id="focusNotes" maxlength="1000"></label>
+        </div>
+        <div class="form-actions"><button class="primary-btn" id="focusStart">Start</button><button class="secondary-btn" id="focusPause" disabled>Pause</button><button class="secondary-btn" id="focusResume" disabled>Resume</button><button class="secondary-btn" id="focusFinish" disabled>Finish &amp; save</button></div>
+        <p id="focusStatus" class="form-status" role="status">A session is saved only when you finish it.</p>
+      </div>
+    </section>
+
+    <section class="section" id="assistant">
+      <div class="section-header"><div><p class="eyebrow">OPTIONAL GEMINI SERVICE</p><h2>AI Assistant</h2></div></div>
+      <div class="glass-card">
+        <div class="chat-toolbar"><label>Mode<select id="chatMode"><option value="ai">AI · direct and concise</option><option value="friendify">Friendify · friendly</option></select></label><label class="voice-toggle"><input id="voiceEnabled" type="checkbox"> Speak replies in Friendify</label></div>
+        <div id="chatMessages" class="chat-window" aria-live="polite"><p class="empty-state">Ask a study question. Chat history stays only in this page and is not saved.</p></div>
+        <form id="chatForm" class="chat-input"><label class="sr-only" for="chatInput">Your question</label><input id="chatInput" maxlength="4000" required placeholder="Ask about a topic, exam, or study plan…"><button class="primary-btn" type="submit">Send</button></form>
+        <p id="chatStatus" class="form-status" role="status">AI is optional. Configure GEMINI_API_KEY on the backend to enable it.</p>
+      </div>
+    </section>
+
+    <section class="section" id="data">
+      <div class="section-header"><div><p class="eyebrow">YOUR RECORDS STAY HERE</p><h2>Backup &amp; data</h2></div></div>
+      <div class="glass-card data-management">
+        <p>Records and uploaded files are stored in the local SQLite database and <code>data\uploads</code> folder on this computer. Anyone with access to this computer can access them. Chat is not stored.</p>
+        <button class="primary-btn" id="exportData">Download backup</button>
+        <label class="secondary-btn file-button">Import backup<input id="importData" type="file" accept="application/json"></label>
+        <button class="danger-btn" id="deleteAllData">Delete all local data</button>
+        <p class="muted">Import replaces current records and files; export a backup first if you need one.</p>
+        <p id="dataStatus" class="form-status" role="status"></p>
+      </div>
+    </section>
+    <footer>Examify · Local-first study dashboard</footer>
+  </main>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

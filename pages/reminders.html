@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reminders — Examify AI</title>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <script defer="" src="../js/main.js"></script>
+</head>
+
+<body class="page-padding">
+  <div id="particles"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"> Arjun Frein </div>
+    <ul class="menu">
+      <li><a href="../index.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+      <li><a href="exam-details.html"><i class="fa-solid fa-calendar"></i> Exams</a></li>
+      <li><a href="scholarships.html"><i class="fa-solid fa-graduation-cap"></i> Scholarships</a></li>
+      <li><a href="exam-details.html"><i class="fa-solid fa-book"></i> Entrance Exams</a></li>
+      <li><a href="reminders.html"><i class="fa-solid fa-bell"></i> Reminders</a></li>
+      <li><a href="news.html"><i class="fa-solid fa-newspaper"></i> News</a></li>
+      <li><a href="ai-assistant.html"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+    </ul>
+  </aside>
+  <main class="main">
+    <div class="glass-card container-max">
+      <div class="section-header">
+        <h2>Reminder Management</h2><button class="primary-btn" id="openCreate">Create Reminder</button>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+        <div style="flex:1;min-width:300px" class="glass-card">
+          <h4>Upcoming</h4>
+          <div id="reminderList" style="display:grid;gap:8px;margin-top:8px">
+            <div class="glass-card">NDA application deadline — <span class="muted">3 days</span></div>
+            <div class="glass-card">SAT practice test — <span class="muted">7 days</span></div>
+          </div>
+        </div>
+        <div class="glass-card card-width-340">
+          <h4>Calendar</h4>
+          <div style="height:280px;display:flex;align-items:center;justify-content:center;color:var(--muted)">Calendar
+            placeholder</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create Reminder Modal -->
+  <div id="createModal" class="modal-backdrop">
+    <div class="glass-card modal-card">
+      <h4>Create Reminder</h4>
+
+      <form id="createReminderForm" novalidate="">
+        <label for="reminderTitle">Reminder title</label>
+        <input id="reminderTitle" name="reminderTitle" class="input-full" placeholder="e.g., Study for exam" title="Reminder title" aria-label="Reminder title" required="">
+
+        <label for="reminderDate">Date &amp; time</label>
+        <input id="reminderDate" name="reminderDate" class="input-full" type="datetime-local" title="Reminder date and time" aria-label="Reminder date and time" required="">
+
+        <div class="modal-actions">
+          <button type="button" id="cancelCreate" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('createModal');
+    document.getElementById('openCreate').addEventListener('click', () => modal.classList.add('active'));
+    document.getElementById('cancelCreate').addEventListener('click', () => modal.classList.remove('active'));
+
+    document.getElementById('createReminderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // ...save reminder logic...
+      modal.classList.remove('active');
+    });
+  </script>
+
+
+</body></html>
